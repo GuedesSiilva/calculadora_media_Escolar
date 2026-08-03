@@ -8,7 +8,7 @@ Desenvolver uma aplicação flutter capaz de receber o nome e três notas de um 
 
 - MaterialApp
 - Scaffold
-- StateFullwidget
+- Statefulwidget
 - TextField
 - TextEditingController
 - ElevatedButton

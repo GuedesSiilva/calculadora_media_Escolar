@@ -4,7 +4,7 @@
 
 Desenvolver uma aplicação flutter capaz de receber o nome e três notas de um aluno, calcular a sua média e apresentar a situação escolar
 
-### Conteitos
+### Conceitos
 
 - MaterialApp
 - Scaffold
@@ -49,12 +49,20 @@ Execute o projeto:
 ### Checklist
 
 - [X] Criar o Projeto Flutter
-- [ ] Criar o campo de nome
-- [ ] Criar os três campos de nota
-- [ ] Criar o botão calcular
-- [ ] Calcular a média
-- [ ] Verificar a situação de cada aluno
-- [ ] Mostrar o resultado 
-- [ ] Criar o botão de limpar
-- [ ] Validar notas entre 0 e 10
-- [ ] Testar o App
+- [X] Criar o campo de nome
+- [X] Criar os três campos de nota
+- [X] Criar o botão calcular
+- [X] Calcular a média
+- [X] Verificar a situação de cada aluno
+- [X] Mostrar o resultado 
+- [X] Criar o botão de limpar
+- [X] Validar notas entre 0 e 10
+- [X] Testar o App
+
+
+### Desafio
+- [X] Adicionar uma quarta nota
+- [X] Mostrar a maior nota
+- [X] Mostrar a menor nota
+- [ ] Informar quantos pontos faltaram para a aprovação
+- [ ] Reprovar alunos com menos de 75% de frequência

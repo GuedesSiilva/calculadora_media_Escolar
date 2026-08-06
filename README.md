@@ -64,5 +64,5 @@ Execute o projeto:
 - [X] Adicionar uma quarta nota
 - [X] Mostrar a maior nota
 - [X] Mostrar a menor nota
-- [ ] Informar quantos pontos faltaram para a aprovação
-- [ ] Reprovar alunos com menos de 75% de frequência
+- [X] Informar quantos pontos faltaram para a aprovação
+- [X] Reprovar alunos com menos de 75% de frequência

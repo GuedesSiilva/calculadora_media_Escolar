@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 //a função main() e a porta de entrada do app
@@ -43,9 +42,9 @@ class _MediaEscolarPageState extends State<MediaEscolarPage> {
     double? nota2 = double.tryParse(nota2Controller.text.replaceAll(",", "."));
     double? nota3 = double.tryParse(nota3Controller.text.replaceAll(",", "."));
     double? nota4 = double.tryParse(nota4Controller.text.replaceAll(",", "."));
-    //double? frequencia = double.tryParse(frequenciaController.text.replaceAll(",", "."));
+    double? frequencia = double.tryParse(frequenciaController.text.replaceAll(",", "."));
 
-    if (nome.isEmpty || nota1 == null || nota2 == null || nota3 == null || nota4 == null) {
+    if (nome.isEmpty || nota1 == null || nota2 == null || nota3 == null || nota4 == null || frequencia == null) {
       mostrarMensagem("Preencha todos os campos corretamente", "Erro");
       return;
     }
@@ -64,16 +63,18 @@ class _MediaEscolarPageState extends State<MediaEscolarPage> {
 
     double mediaCalculada = (nota1 + nota2 + nota3) / 3;
     String situacaoCalculada;
+    double quantoFaltouParaAprovacao = mediaCalculada < 7 ? 7 - mediaCalculada : 0;
     
 
-    if (mediaCalculada > 7) {
-      situacaoCalculada = "Aprovado";
-    } else if (mediaCalculada >= 5) {
+    if (mediaCalculada > 7 && frequencia >= 75) {
+      situacaoCalculada = "Aprovado"; 
+    } else if (mediaCalculada >= 5 && frequencia >= 75) {
       situacaoCalculada = "Recuperação";
     } else {
       situacaoCalculada = "Reprovado";
     }
 
+    
 
     setState(() {
       nomeAluno = nome;
@@ -81,6 +82,8 @@ class _MediaEscolarPageState extends State<MediaEscolarPage> {
       situacao = situacaoCalculada;
       maiorNota = [nota1, nota2 ,nota3,nota4].reduce(math.max);
       menorNota = [nota1, nota2 ,nota3,nota4].reduce(math.min);
+      frequenciaAluno = frequencia;
+      quantoFaltou = quantoFaltouParaAprovacao;
     });
 
   }
@@ -111,6 +114,7 @@ class _MediaEscolarPageState extends State<MediaEscolarPage> {
     nota3Controller.clear();
     nota4Controller.clear();
     nomeController.clear();
+    frequenciaController.clear();
 
     setState(() {
       nomeAluno="";
@@ -118,6 +122,7 @@ class _MediaEscolarPageState extends State<MediaEscolarPage> {
       situacao="";
       maiorNota=0;
       menorNota=0;
+      frequenciaAluno=0;
     });
   }
 
@@ -136,6 +141,8 @@ class _MediaEscolarPageState extends State<MediaEscolarPage> {
   double media = 0;
   double maiorNota= 0;
   double menorNota = 0;
+  double frequenciaAluno = 0;
+  double quantoFaltou =0;
 
   @override
   Widget build(BuildContext context) {
@@ -188,7 +195,7 @@ class _MediaEscolarPageState extends State<MediaEscolarPage> {
               decoration: const InputDecoration(
                 labelText: "Nota 1",
                 hintText: "Digite uma nota de 0 a 10",
-                prefixIcon: Icon(Icons.person),
+                prefixIcon: Icon(Icons.numbers),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.all(Radius.circular(10)),
                 ),
@@ -205,7 +212,7 @@ class _MediaEscolarPageState extends State<MediaEscolarPage> {
               decoration: const InputDecoration(
                 labelText: "Nota 2",
                 hintText: "Digite uma nota de 0 a 10",
-                prefixIcon: Icon(Icons.person),
+                prefixIcon: Icon(Icons.numbers),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.all(Radius.circular(10)),
                 ),
@@ -222,7 +229,7 @@ class _MediaEscolarPageState extends State<MediaEscolarPage> {
               decoration: const InputDecoration(
                 labelText: "Nota 3",
                 hintText: "Digite uma nota de 0 a 10",
-                prefixIcon: Icon(Icons.person),
+                prefixIcon: Icon(Icons.numbers),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.all(Radius.circular(10)),
                 ),
@@ -239,7 +246,24 @@ class _MediaEscolarPageState extends State<MediaEscolarPage> {
               decoration: const InputDecoration(
                 labelText: "Nota 4",
                 hintText: "Digite uma nota de 0 a 10",
-                prefixIcon: Icon(Icons.person),
+                prefixIcon: Icon(Icons.numbers),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(10)),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 15),
+
+            TextField(
+              controller: frequenciaController,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              decoration: const InputDecoration(
+                labelText: "Frequência do Aluno",
+                hintText: "Digite um numero de 0 a 100",
+                prefixIcon: Icon(Icons.percent),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.all(Radius.circular(10)),
                 ),
@@ -310,6 +334,20 @@ class _MediaEscolarPageState extends State<MediaEscolarPage> {
                       ),
                       Text(
                         "Menor nota: ${menorNota.toStringAsFixed(2)}",
+                        style: const TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                       Text(
+                        "Frequência: $frequenciaAluno%",
+                        style: const TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                       Text(
+                        "Quanto faltou para aprovação: ${quantoFaltou.toStringAsFixed(2)}",
                         style: const TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
